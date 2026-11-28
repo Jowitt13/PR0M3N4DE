@@ -71,7 +71,7 @@ These are not sequential gates to clear, but **eight independent ways into the w
 
 ### 1. Single-Storey D1 Rectangular Drafts & Same-Source Geometry Checks
 
-For the first supported drawing slice—single-storey small public buildings inside a declared rectangular container—the model proposes dimensioned metric room blocks and circulation reserves, paired with a dual-track SVG workflow (editable metric source `*.editable.svg` and sheet output `*.sheet.svg`; see [`svg-dual-asset-pipeline.md`](skills/architectural-concept-design/references/svg-dual-asset-pipeline.md)).
+For the first supported drawing slice—single-storey small public buildings inside a declared rectangular container—the model proposes dimensioned metric room blocks and circulation reserves, paired with a dual-track SVG workflow (editable source `*.editable.svg` and compiled glyph-path output `*.compiled.svg`; see [`svg-dual-asset-pipeline.md`](skills/architectural-concept-design/references/svg-dual-asset-pipeline.md)).
 
 One geometry source drives the drawing, area table, and revision notes, verified independently by a read-only deterministic checker (never a black-box solver, never silently editing your drawing):
 

@@ -71,7 +71,7 @@ PR0M3N4DE 是一个独立的开源项目，与勒·柯布西耶、Fondation Le C
 
 ### 1. 单层 D1 矩形功能块草案与同源几何校验
 
-面向单层小型公共建筑这一首批支持切片，模型在给定矩形容器内自主推演具有明确单位、位置、尺寸与面积的矩形功能块及交通预留，并生成双轨可追溯图面（可编辑米制源 `*.editable.svg` 与编绘输出 `*.sheet.svg`；见 [`svg-dual-asset-pipeline.md`](skills/architectural-concept-design/references/svg-dual-asset-pipeline.md)）。
+面向单层小型公共建筑这一首批支持切片，模型在给定矩形容器内自主推演具有明确单位、位置、尺寸与面积的矩形功能块及交通预留，并生成双轨可追溯图面（可编辑源 `*.editable.svg` 与编译字形路径输出 `*.compiled.svg`；见 [`svg-dual-asset-pipeline.md`](skills/architectural-concept-design/references/svg-dual-asset-pipeline.md)）。
 
 同一份 SVG 几何源驱动图纸、面积表与修订说明，并可由只读确定性脚本独立复核（不修改原图、不充当黑盒求解器）：
 
