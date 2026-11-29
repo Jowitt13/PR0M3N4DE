@@ -12,17 +12,19 @@
 
 **先可追溯，才谈得上信任。**
 
-PR0M3N4DE 不试图替代建筑师的决策，它要保存的，是让决策得以被理解的那条路径。
+PR0M3N4DE 不试图替代建筑师的决策，它要保存的，是让决策得以被理解、被追问、并被接续下去的那条路径。
 
 **最终方案不等于整个设计，演化过程本身就是设计的一部分。**
 
-> **命名说明。** 本源码树中已实现的 Skill 仍命名为 `architectural-concept-design`。PR0M3N4DE 是面向未来公开发行的产品身份；本 README 不会悄悄改动既有的契约、包标识符或发布清单。
+> **版本与命名说明。** 当前公开包版本为 **`0.5.0`**，仓库内实现的 Skill 标识仍保持为 `architectural-concept-design`（见 [`dist/architectural-concept-design-0.5.0.zip`](dist/architectural-concept-design-0.5.0.zip) 与 [`PUBLIC-DISTRIBUTION-MANIFEST.json`](PUBLIC-DISTRIBUTION-MANIFEST.json)）。`PR0M3N4DE` 是本项目的公开产品身份；本 README 不对既有契约、包标识符或历史发布记录作静默重命名。
+
+---
 
 ## 为什么叫这个名字
 
-`PR0M3N4DE` 之名，取自建筑学中的 *promenade architecturale*（建筑漫步）：建筑是在移动、序列、视点的变换、门槛与时间之中被理解的，而非一张静止的图像。名称中以 `0`、`3`、`4` 分别替代 `O`、`E`、`A`，为的是让它在数字世界里一眼可辨，又不至于淹没在泛泛的 AI 品牌之中。
+`PR0M3N4DE` 取自建筑学中的 *promenade architecturale*（建筑漫步）：一栋建筑不是靠一张静止的图像被理解的，而是通过移动、序列、视点的转换、门槛与时间被慢慢读懂。名称中以 `0`、`3`、`4` 替代 `O`、`E`、`A`，让它在数字世界里一眼可辨，又不至于滑进千篇一律的 AI 命名套路。
 
-同一个隐喻也指引着产品本身：设计不应从提示词直接跳向形式，而应沿着状态、理由、操作、决策与修订的序列，徐徐展开。
+同一个隐喻指引着这件工具的脾气：设计不该从一句提示词直接跳向一个黑盒形式，而应在状态、理由、空间操作、取舍与修订之间，一步步走成可看的序列：
 
 ```text
 状态 → 操作 → 状态 → 操作 → 状态
@@ -30,144 +32,115 @@ PR0M3N4DE 不试图替代建筑师的决策，它要保存的，是让决策得�
 
 PR0M3N4DE 是一个独立的开源项目，与勒·柯布西耶、Fondation Le Corbusier 以及任何建筑软件厂商均无关联。
 
-## 这场漫步：当前核心与未来方向
+---
 
-### 已实现的推理核心
+## v0.5.0：回到画图桌边，让每一次修改都算数
 
-```text
-任务书 → 证据 → 约束 → 假设 → 选项 → 比较
-       → 人类决策 → 交付物
-```
+很长一段时间里，AI 介入建筑前期只有两种样子：要么吐出一张漂亮却经不起尺子量一下的效果图，要么塞给你一份冗长却落不到平面上的分析报告。
 
-每一步都被刻意留成可供检视的样子。缺失的勘测资料不会被当作事实，有前景的选项不会被当作定论，任何一个决策，也不会抹去让它得以成立的证据、依赖与不确定性。
+在 **`v0.5.0`** 中，PR0M3N4DE 试着走第三条路——**从自然语言轻装起步，把草图画在可复算的米制平面上，并且让下一轮修改真正接着上一轮走。**
 
-### 目标演化方向——尚未实现
+你不再需要先填完十三张表格才能开口。你可以从一句“我拿到了任务书，但还不知道从哪下手”开始，也可以只读一个案例、准备一次场地踏勘，或者在一个给定的矩形布局容器里，先长出两套空间组织截然不同的单层小型公共建筑 D1 草案。当你说：
 
-目标产品方向是 **建筑推理 + 设计演化 + 设计操作**：
+> 「保留方案 A 的入口并锁住前厅轮廓，借用方案 B 的阅览组织，把活动室再放宽一点，其余先待定。」
 
-```text
-任务书 → 证据 → 约束 → 假设 → 设计操作 → 选项
-       → 比较 → 人类决策 → 交付物
-```
+它不会像抽卡一样把整张图推倒重来，而是守住你显式锁定的几何轮廓，沿着同一份可编辑 SVG 几何源重新核算面积、越界、重叠与交通接续；一旦发现硬条件冲突，它会停下来把选择权交还给你，同时保留上一版可回返的路。
 
-未来的"设计操作"层，会把每一次变换描述得足够具体、经得起审视：改变了什么、为何而改、由哪条证据与哪项约束触发、背后押上了什么假设、牵动了哪些系统、取舍何在、哪些下游对象因此过期，以及建筑师最终接纳、驳回还是修订了它。
+---
 
-举例来说，一次操作可以说清自己的意图（如一次 `Carve` 或 `Terrace` 动作）、理由，以及它落在体量、流线、功能、立面、结构或景观上的痕迹。**这并不意味着**当前仓库已具备状态之间的操作历史、几何引擎或 CAD/BIM 集成——目前的选项契约只记录了 `spatial_operation` 描述，通用的操作／演化模型仍属于愿景。
+## 从此刻的问题出发：8 个独立入口
 
-它是一个可安装、本地优先（local-first）的建筑**前期设计 Skill**，面向具备设计素养的使用者：有一定功力的学生、高年级及 AI 原生（AI-native）的建筑系学生、青年建筑师、独立设计师、小型工作室与早期设计团队。它把显式的输入、证据标签、约束、空间假设、选项、比较与决策，整理成一份份可追溯的前期设计记录。它不是 Web 应用，不是施工图系统，不是自动审批引擎，更不取代专业判断。
+这些不是必须按顺序打卡的关卡，而是对应建筑师日常工作的 **8 个独立切入点**，覆盖**新建、改造与混合项目**（详细路由见 [`SKILL.md`](skills/architectural-concept-design/SKILL.md)）：
 
-## 当前已实现的能力
-
-以下能力已在当前仓库落地，各自有契约、确定性脚本或固化评测作为支撑。
-
-| 能力 | 当前实现 | 仓库证据 |
+| 你此刻想做的事 | 对应参考依据 | 可直接带走的阶段成果 |
 | --- | --- | --- |
-| 任务书规范化 | 一份松散的任务书，会被整理为十三个标注清晰的字段。`PROVIDED`、`UNKNOWN` 与 `MISSING` 各归其位；规范化器既不生成设计内容，也不制造新的证据。 | [规范化任务书台账](skills/architectural-concept-design/references/normalized-brief-ledger.md) · [输入 Schema](skills/architectural-concept-design/references/normalized-brief-ledger.input.schema.json) · [规范化器](skills/architectural-concept-design/scripts/normalize_project_brief.py) |
-| 证据纪律 | 每条记录都带着 `PROVIDED`、`VERIFIED`、`INFERRED`、`ASSUMED` 或 `PROPOSED` 标签；契约确保假设与推断，不会被悄悄当作已验证的事实呈现。 | [证据 Schema](skills/architectural-concept-design/references/evidence.schema.json) · [任务书／证据协议](skills/architectural-concept-design/references/brief-and-evidence.md) |
-| 场地、功能与流线推理 | 参考资料覆盖场地观察、功能、面积、邻接关系、分区、流线、网格／核心筒／高度假设，以及尚缺的信息；面积的核算交给确定性的本地脚本。 | [场地／语境](skills/architectural-concept-design/references/site-context-analysis.md) · [功能／面积／流线](skills/architectural-concept-design/references/program-area-and-circulation.md) · [面积表检查器](skills/architectural-concept-design/scripts/check_area_schedule.py) |
-| 实质差异化的选项 | 输出契约记录假设、选项、评判标准、比较、依赖与交付物。选项必须在空间操作上真正不同，而不只是风格上的差异。现有的 `spatial_operation` 字段是选项描述，并非通用的演化历史引擎。 | [概念选项与决策](skills/architectural-concept-design/references/concept-options-and-decisions.md) · [比较／决策交接](skills/architectural-concept-design/references/option-comparison-decision-handoff.md) · [状态包 Schema](skills/architectural-concept-design/references/output.schema.json) |
-| 决策关卡与状态包 | 确定性装配器收下符合 Schema 的任务书，以及**已由人撰写**的假设、选项与标准，随后让状态包停在等待明确决策的位置。验证器追踪依赖关系与已经过期的下游状态。 | [项目状态装配](skills/architectural-concept-design/references/project-state-assembly.md) · [装配器](skills/architectural-concept-design/scripts/assemble_project_state.py) · [状态验证器](skills/architectural-concept-design/scripts/validate_state.py) |
-| 纯状态演示交接 | 当一个真实项目状态通过验证、含一项明确的选择、且没有待审的运行时候选集时，Skill 可以生成一份十页为限、只呈现状态、只用团队原创图示的交接文档。它不渲染 PPTX，也不引入外部先例。 | [纯状态交接](skills/architectural-concept-design/references/state-only-presentation-handoff.md) · [构建器](skills/architectural-concept-design/scripts/build_state_only_presentation_handoff.py) |
-| 受控的来源访问边界 | 本地注册表、请求计划检查、合成回放、运行时试运行（dry-run）与显式门控的金丝雀（canary）契约，共同限定可用的来源、预算与"遭拒即停"的纪律。它们不是通用的网页搜索或抓取工具。 | [来源注册表](skills/architectural-concept-design/references/source-access-registry.json) · [来源访问关卡](skills/architectural-concept-design/references/runtime-source-access-gate.md) · [受控计划](skills/architectural-concept-design/references/controlled-crawl-plan.md) |
-| 发布完整性 | 仓库包含确定性的 Skill 归档构建／验证／纯净安装逻辑，以及一道独立关卡：核验所提交的 PPTX 视觉质检（QA）证据，并在不覆盖受保护输入的前提下发布已验证的候选版本。 | [发布安装](skills/architectural-concept-design/references/release-installation.md) · [发布打包器](skills/architectural-concept-design/scripts/release_skill_package.py) |
-| 回归与治理溯源 | 源码开发工作流以 Python 评测、Node 治理测试、严格的预检（preflight）、仓库检查与 GitHub Actions 把关。这些仅供开发使用的测试与治理源文件，刻意不包含在本公开发行版中。 | [公开发行清单](PUBLIC-DISTRIBUTION-MANIFEST.json) |
+| 读懂任务书，找到第一步 | [`brief-analysis.md`](skills/architectural-concept-design/references/brief-analysis.md) | 建筑语言拆解、影响后续的缺项清单、可立刻动笔的小切口 |
+| 拆解一个你提供的案例 | [`concept-options-and-decisions.md`](skills/architectural-concept-design/references/concept-options-and-decisions.md) | 空间操作提炼、来源与解读分层、迁移条件与代价 |
+| 准备场地踏勘或整理调研记录 | [`site-context-analysis.md`](skills/architectural-concept-design/references/site-context-analysis.md) | 可执行的踏勘清单，或可追溯的场地制约与待补项 |
+| 梳理功能、面积与交通流线 | [`program-area-and-circulation.md`](skills/architectural-concept-design/references/program-area-and-circulation.md) | 经脚本复算的面积表、邻接关系与动静流线组织 |
+| 生成或深化概念与结构假设 | [`concept-options-and-decisions.md`](skills/architectural-concept-design/references/concept-options-and-decisions.md) · [`grid-core-height-hypotheses.md`](skills/architectural-concept-design/references/grid-core-height-hypotheses.md) | 可绘制的空间关系、可比较的柱网／核心筒／层高假设与取舍 |
+| 多案比较、局部采用与修订 | [`option-comparison-decision-handoff.md`](skills/architectural-concept-design/references/option-comparison-decision-handoff.md) | 实质差异对照、只采用指定局部并在深化前复核冲突 |
+| 绘制并续改单层 D1 功能块草案 | [`working-design-context.md`](skills/architectural-concept-design/references/working-design-context.md) · [`concept-layout-checks.md`](skills/architectural-concept-design/references/concept-layout-checks.md) | 米制可编辑 SVG、同源面积与几何校验、同版续改与回退 |
+| 记住你明确确认的长期习惯 | [`project-preferences.md`](skills/architectural-concept-design/references/project-preferences.md) | 项目内隔离、可随时纠正／停用／彻底遗忘的工作偏好 |
 
-## 本地、可追溯的工作流程
+> 对改造与混合项目， Skill 会区分既有构件、保留要求的出处与确定性、候选干预方式及新旧界面——标成“新建”并不会抹去一条真实存在的保留约束。
 
-源码开发工作流使用匿名的合成测试夹具（fixture）来检验整条链路；它们只是结构的示范，**不是**可供复用的建筑结论，也刻意不包含在本公开发行版中。真实项目从人提供的材料开始，并把自己的未知项留在原地。
+---
 
-```text
-1. 规范化人类任务书。
-2. 登记来源并标注证据。
-3. 记录场地、功能、关系与约束。
-4. 撰写可比较的假设和真正不同的选项。
-5. 依照明确的标准进行比较。
-6. 交由人类选择、驳回或修订。
-7. 装配并验证状态包。
-8. 只创建现有证据所允许的交接文档或交付物。
-```
+## v0.5.0 的四根支柱
 
-本地开发时，核心的确定性检查在锁定版本的 Python 环境中运行：
+### 1. 单层 D1 矩形功能块草案与同源几何校验
+
+面向单层小型公共建筑这一首批支持切片，模型在给定矩形容器内自主推演具有明确单位、位置、尺寸与面积的矩形功能块及交通预留，并生成双轨可追溯图面（可编辑源 `*.editable.svg` 与编译字形路径输出 `*.compiled.svg`；见 [`svg-dual-asset-pipeline.md`](skills/architectural-concept-design/references/svg-dual-asset-pipeline.md)）。
+
+同一份 SVG 几何源驱动图纸、面积表与修订说明，并可由只读确定性脚本独立复核（不修改原图、不充当黑盒求解器）：
 
 ```bash
-uv sync --project skills/architectural-concept-design --frozen --group test
-
-uv run --project skills/architectural-concept-design --frozen --no-sync python \
-  skills/architectural-concept-design/scripts/normalize_project_brief.py \
-  <human-brief.json> --output <normalized-brief-ledger.json>
-
-uv run --project skills/architectural-concept-design --frozen --no-sync python \
-  skills/architectural-concept-design/scripts/check_area_schedule.py \
-  <area-schedule.json>
-
+python skills/architectural-concept-design/scripts/check_concept_layout.py \
+  <project>/revision.svg --width 24 --depth 18 --required S-001,S-002
 ```
 
-仅供开发使用的测试夹具与评测刻意不包含在本公开发行版中；公开包里留下的，正是上文所示的确定性本地操作。
+检查器核验必要功能覆盖、容器边界、正面积零重叠、各功能块与真实交通块的正长度共边接续、由几何直接导出的面积汇总，以及通过 `--expect-sha256` 绑定的源文件哈希与属性级显式锁定。
 
-## 建筑学的具体性
+### 2. 让记忆留在项目里，不越界，也不失忆
 
-PR0M3N4DE 应当避开那些不产生任何建筑后果的陈词滥调。"回应场地""营造丰富的空间层次""顺应等高线"或"加强与自然的关系"——这些都只是意愿，还不足以检验一个设计动作。
+- **`DESIGN-CONTEXT.md`（共同的设计依据）**：像一张压在硫酸纸下面的底稿索引，按需维护当前有效版本、事实依据、**“采用的空间关系”** 与 **“显式锁定的几何属性”**，把图纸与当次检查哈希绑定在同一版上。旧检查不能冒名挂到新图上；外部手改尚未回读时，绝不冒称已同步。
+- **`DESIGN-PREFERENCES.md`（经确认的项目习惯）**：只有当你明确说出“以后都这样”时，才在当前授权项目内记下一条持续工作习惯。当下指令永远优先于历史偏好；单次尺寸或几何锁定留在设计上下文，不混入偏好。支持随时读取、纠正、停用、忘记与删除，不从隐藏副本暗中复活，不跨项目窥探画像，也绝不进入公开 Skill 发布包。
 
-每当描述一次操作，都应在证据允许的范围内，把它接上这条具体的链条：
+### 3. 五级证据纪律与建筑学的具体性
+
+PR0M3N4DE 刻意避开不产生空间后果的陈词滥调。“回应场地”“营造丰富的空间层次”“与自然共生”都只是愿望，还不足以检验一个设计动作。每当描述一次空间操作，都应在证据允许的范围内接上这条具体链条：
 
 ```text
 证据 → 约束 → 操作 → 后果
 ```
 
-例如，一条场地观察可以推导出一项出入口约束，进而引出一个被提议的分裂、台地或凿开的通道，并说清它对流线、结构、景观、功能的含义与取舍。仓库并不声称今天就能自动化这类几何工作；这是未来产品应当保有的建筑学精确度。
+所有记录在语意或结构上区分五个层级：**`PROVIDED`（项目提供）**、**`VERIFIED`（已核实）**、**`INFERRED`（推断）**、**`ASSUMED`（假设）** 与 **`PROPOSED`（提议）**（见 [`brief-and-evidence.md`](skills/architectural-concept-design/references/brief-and-evidence.md) 与 [`evidence.schema.json`](skills/architectural-concept-design/references/evidence.schema.json)）。缺失的红线退界或层高宁可留白，也不会被静默改写成事实。
 
-## PR0M3N4DE 刻意不作出的声明
+### 4. 按需启用的正式纪律（不挡在日常落笔之前）
 
-- 它不会因为一份文件被递了过来，就默认验证其中的内容。
-- 它不会把 `ASSUMED`、`INFERRED` 或 `PROPOSED` 的记录升格为 `VERIFIED` 事实。
-- 它不就规范合规、规划许可、可建造性、成本、工期、结构、消防安全或专业审批作出任何声明。
-- 它不随意抓取网页、不绕过访问控制、不留存原始页面内容、不下载媒体，也不采用任何反爬虫规避手段。
-- 它不会代替人选定设计方案。
-- 它不会把一份可编辑的 PPTX、一张视觉质检回执或一个已发布文件，当作设计质量、作者身份、权利合规、法律合规或审批通过的证明。
+除轻量自然语言工作流外，仓库依然完整保留了经确定性脚本与 Schema 约束的正式路径，仅在你明确需要时启用：
 
-## 实验性／部分能力
+| 正式／可选能力 | 用途与边界 | 对应入口 |
+| --- | --- | --- |
+| 十三字段规范化任务书台账 | 把松散输入整理为显式标注 `PROVIDED / UNKNOWN / MISSING` 的结构化台账，不替人凭空设计 | [`normalized-brief-ledger.md`](skills/architectural-concept-design/references/normalized-brief-ledger.md) · [`normalize_project_brief.py`](skills/architectural-concept-design/scripts/normalize_project_brief.py) |
+| 正式项目状态包与失效传播 | 装配并校验已由人撰写核心章节的状态包，追踪依赖与下游过期状态 | [`project-state-assembly.md`](skills/architectural-concept-design/references/project-state-assembly.md) · [`assemble_project_state.py`](skills/architectural-concept-design/scripts/assemble_project_state.py) · [`validate_state.py`](skills/architectural-concept-design/scripts/validate_state.py) |
+| 面积表独立复算 | 对显式面积表做确定性加总与核对 | [`check_area_schedule.py`](skills/architectural-concept-design/scripts/check_area_schedule.py) |
+| 教学引导路径 | 面向指定教学场景的阶段卡片与确认式选择路由，不作为所有日常设计的默认门禁 | [`student-workflow-routing.md`](skills/architectural-concept-design/references/student-workflow-routing.md) |
+| 受控来源访问边界 | 本地来源注册表、预算与遭拒即停纪律（未登记域名默认拦截，禁止绕过反爬） | [`source-access-registry.json`](skills/architectural-concept-design/references/source-access-registry.json) · [`runtime-source-access-gate.md`](skills/architectural-concept-design/references/runtime-source-access-gate.md) |
+| 可选实验演示交接 | 仅作可选实验路径，不作为常规建筑工作的前置条件或发布阻塞项 | [`state-only-presentation-handoff.md`](skills/architectural-concept-design/references/state-only-presentation-handoff.md) |
 
-以下部分只在所述限制的范围内存在，不应被描绘为一条完整的自主设计流水线。
+---
 
-| 领域 | 当前限制 |
-| --- | --- |
-| 设计操作与演化 | 仓库记录推理状态、依赖、过期状态与选项级的 `spatial_operation` 描述；尚未提供通用的状态间操作台账、操作语义或几何执行层。 |
-| 运行时来源观察 | 访问受注册表、计划、运行时与人工确认的多重关卡约束，且始终是来源特定、失败即拒（fail-closed）的；仓库不提供不受限制的发现、搜索或爬取能力。 |
-| 外部演示渲染 | 演示交接只规定了一条通往独立锁定的外部渲染器的边界；该渲染器不随包捆绑，纯状态交接本身也不会调用它。 |
-| PPTX 发布关卡 | 这些关卡验证的是已产出的候选版本及其提交的渲染证据；它们不生成建筑内容、不评判视觉质量，也不替代逐页的人工审阅。 |
-| 公开发行 | 这份 PR0M3N4DE 候选公开导出版附带自己的 `LICENSE`、`NOTICE` 与确定性导出清单；它本身不构成 GitHub Release、仓库可见性变更或最终发布授权。 |
-| 案例与媒体素材 | 本地研究与媒体政策受各自的架构决策记录（ADR）约束。这份候选导出版执行**排除一切第三方媒体**的政策，也不为任何被排除的内容推断权利归属。 |
+## 它刻意保持诚实的地方
 
-## 未来方向——尚未实现
+在建筑里，克制比喧哗更难。PR0M3N4DE 刻意为自己划下几道绝不越过的线：
 
-公开的愿景是一个更清晰易读的设计工作空间，而不是断言以下系统已经存在：
+- **共边只是接续的意图，不是一扇已被证明的门。** 几何检查通过，只说明支持的矩形块未越界、未重叠且与交通预留存在正长度共边；它**不构成**建筑规范、规划许可、消防疏散、无障碍、采光声学、结构安全、造价或施工可行性结论。
+- **单层矩形 D1 只是当前可复算的支持切片，不是建筑学的全部。** 场地边界不等于获批建筑退界，净功能块分配不等于总建筑面积；更复杂的地形、多层竖向交通与精细建构仍需建筑师在专业工具中推进。
+- **被人类采用的 AI 草案，依然诚实保留 AI 草案的身份。** PR0M3N4DE 不会替你拍板，也不会把 AI 起草的内容伪装成人工创作来通过任何正式声明。
+- **如实披露当前的验证范围。** `v0.5.0` 的 D1 几何检查、连续修订约束与纯净安装已通过工程与样例验证，但**独立建筑专业同伴评阅仍待开展**，相对 `v0.4.0` 的真实用户有效完成率与省时收益尚未经统计验证，**真实人类试点尚未执行（`HUMAN_PILOT_RESULT=not-performed`）**；PPT／WPS 往返保持可选实验状态，不宣称 Microsoft PowerPoint 或 Qwen Office 兼容性。
+- **不越界的网络与隐私边界。** 不自由抓取网页、不绕过访问控制或反爬机制、不将私有项目材料或第三方媒体混入公开包。
 
-- 一个可视化的工作空间，每一项决策都能顺着它的证据、假设、依赖与备选方案一路走回去；
-- 一套 **设计语法（Design Grammar）**，用来描述和比较空间操作，而不把它们坍缩为风格标签；
-- 选项的演化：显式的分叉、修订、被驳回的路径与决策历史，而非一个不透明的"最终答案"；
-- 一套设计操作（Design Operations）词汇与记录，贯通证据、约束、假设、空间变换、后果与取舍；
-- 面向特定建筑类型的领域包（Domain Pack），每一类都有自己的功能语法、流线语法、空间关系、服务逻辑、场地逻辑与评判标准；
-- 几何操作：把人写下的空间命题，转化为可供检视的图示与可供检验的关系；
-- 边界审慎的 SketchUp MCP、Rhino、CAD 与 BIM 集成，延续同样的证据与决策边界；
-- 面向比较、不确定性与交接的更丰富的审阅界面。
+---
 
-策略上**领域深度先于领域广度**：先深耕一个突破口建筑类型，再扩大范围。这不承诺为每种建筑类型训练独立的模型。预期的推进顺序是：共享的基础模型 API、结构化输出、确定性工具、Schema 校验、检索、领域规则、领域包、评测、来自真实使用者的修正、反复积累的失败数据——只有在确有必要时才进行微调。过早训练，只会让一套尚未定义清楚的工作流把错误犯得更稳定。
+## 写给谁
 
-上述任何一个方向，都需要各自独立的范围批准、契约、测试与发布审查；写在这里，不代表任何一项已被启用。
-
-## 面向谁
-
-PR0M3N4DE 不是为没有设计判断力的人准备的一键式答案生成器。它要做的，是放大已有的建筑判断力：
+PR0M3N4DE 不是为缺乏判断力的人准备的一键出图器。它想做的，是把你本就拥有的建筑判断力擦亮、放大、留痕：
 
 ```text
-学生 → 让推理过程显性化
-青年建筑师 → 加速分析、比较与迭代
-资深建筑师 → 项目记忆、一致性检查与推理轨迹
+建筑系学生   → 让直觉背后的空间推理显形，改图有据可依
+青年建筑师   → 加速前期任务书拆解、多案比较与局部迭代
+资深建筑师   → 守住项目上下文记忆、一致性复算与决策轨迹
 ```
 
-产品应当随着使用者判断力的增长越来越有用，而不是相反。当下以 GitHub／Codex／Skill 呈现的形态，天然贴近 AI 原生建筑师、建筑系学生与开发者；未来的 Web 工作空间或许面向更广泛的受众，但这里尚未实现。
+一件好的设计工具，应当随着使用者眼光变高而越来越顺手，而不是相反。
 
-## 未来架构——尚未实现
+---
+
+## 更远的漫步：未来方向（尚未实现）
+
+公开愿景指向一片更清澈的建筑推理工作场域，以下方向属于长期演进蓝图，**不代表当前版本已经实现**：
 
 ```text
 Architecture State
@@ -187,55 +160,57 @@ Geometry Operations
 SketchUp / Rhino / CAD / BIM
 ```
 
-此图仅表达产品方向，不意味着当前已支持设计语法、设计操作、几何操作或任何创作工具的集成。
+- **设计语法（Design Grammar）与通用设计操作（Design Operations）**：让每一次切削（`Carve`）、退台（`Terrace`）或轴线重组，都能以结构化操作历史记录动因、后果与受影响系统；
+- **面向特定建筑类型的领域包（Domain Packs）**：坚持**先做深、再做广**，先把一个建筑类型打透，再逐步扩展，绝不在工作流未定型前盲目微调模型；
+- **克制、守边界的几何与外部工具协同**：未来在保留同一套证据纪律与人类决策权的前提下，探索更可读的可视化工作界面以及受控的 SketchUp / Rhino / CAD / BIM 协同。
 
-## 项目地图
-
-```text
-LICENSE                           # 本公开包的 Apache-2.0 许可证文本
-NOTICE                            # 公开包声明文件
-PUBLIC-DISTRIBUTION-MANIFEST.json # 确定性的公开导出记录
-
-skills/architectural-concept-design/
-├── SKILL.md                 # 简明工作流与路由
-├── references/              # 契约、Schema 与建筑学指导
-├── scripts/                 # 确定性的本地操作
-├── assets/                  # 可打包的本地资产
-├── pyproject.toml           # 锁定版本的 Python 运行时元数据（0.5.0）
-└── uv.lock                  # 锁定的运行时依赖
-```
-
-简明的操作入口是 [`skills/architectural-concept-design/SKILL.md`](skills/architectural-concept-design/SKILL.md)。详细的规则放在所链接的参考资料与脚本中，而不是堆进这份 README。
-
-## 开发与发布纪律
-
-在源码开发中，一项变更在视为完成之前，开发工作流要求通过严格预检、仓库检查、治理测试与相关 Skill 评测，保持 diff 干净，并附上适用的评审／发布证据。仅供开发使用的治理文档与测试源文件刻意不包含在本公开发行版中；保留下来的发布安装边界，记录在 [`skills/architectural-concept-design/references/release-installation.md`](skills/architectural-concept-design/references/release-installation.md) 中。
-
-当前仓库的包元数据版本为 `0.5.0`。归档的创建、验证与纯净安装都是确定性的本地操作；每个发布归档都会记录自己的源提交、构建时间、清单与逐文件哈希。详见 [`release_skill_package.py`](skills/architectural-concept-design/scripts/release_skill_package.py)。
-
-## 公开发行意图
-
-计划中的公开仓库身份是 **PR0M3N4DE**。面向这次未来的发行：
-
-- **代码许可证：** 候选导出版中包含的代码附带标准的 Apache-2.0 `LICENSE`。该许可证不授予对被排除的第三方内容、项目输入或所生成交付物的任何权利。
-- **媒体政策：** 公开包中排除一切第三方媒体。
-- **隐私边界：** 不公开私有项目文件、项目方提供的原始素材、凭据、本地配置与运行时回执，也不把仅供测试的夹具当作生产示例公开。
-
-## 留待日后审查的命名迁移
-
-这份 README 刻意不做任何机械式的重命名。未来经单独审查的迁移，至少要盘点：
-
-1. GitHub 仓库名、公开 URL、发布名称以及 issue／PR 模板；
-2. 根目录包元数据（`package.json`）及任何发布／仓库标签；
-3. Skill 目录、`SKILL.md` frontmatter／名称、`pyproject.toml` 发行元数据与归档清单中的 `skill_id`；
-4. 文档标题、交叉链接、示例与公开安装说明；
-5. 发布产物、校验和、验证命令，以及与已安装的 `architectural-concept-design` Skill 的兼容规则；
-6. 引用旧项目名称的自动化、治理、飞书与 CI 文本。
-
-重命名这些标识符是一项兼容性与发布层面的决策，而不是一次表面的搜索替换。它必须为已有的安装与留存的证据保留一条清晰的迁移路径。
+上述每一项都需要独立的需求审定、契约、测试与评审；写在这里，不构成当前版本的支持承诺。
 
 ---
 
-PR0M3N4DE 是一处让建筑推理显形的地方：不是让建筑师退场，而是让决策这件事更容易被检视、被追问、被接续走下去。
+## 安装、使用与项目地图
+
+你可以直接获取公开包 [`dist/architectural-concept-design-0.5.0.zip`](dist/architectural-concept-design-0.5.0.zip)（校验和见 [`dist/architectural-concept-design-0.5.0.zip.sha256`](dist/architectural-concept-design-0.5.0.zip.sha256)，安装与验证细则见 [`release-installation.md`](skills/architectural-concept-design/references/release-installation.md)），或直接把 `skills/architectural-concept-design/` 加载到支持 Skill 的 AI 编码／协作客户端中。
+
+日常协作无需检出完整源码；如需在本地运行确定性校验脚本，使用 Python 3.13（或 `uv` 锁定环境）：
+
+```bash
+uv sync --project skills/architectural-concept-design --frozen
+
+# 校验单层 D1 矩形工作 SVG 并复算面积与边界
+uv run --project skills/architectural-concept-design --frozen --no-sync python \
+  skills/architectural-concept-design/scripts/check_concept_layout.py \
+  <project>/revision.svg --width 24 --depth 18 --required S-001,S-002
+
+# 独立复算面积表
+uv run --project skills/architectural-concept-design --frozen --no-sync python \
+  skills/architectural-concept-design/scripts/check_area_schedule.py \
+  <area-schedule.json>
+```
+
+### 公开包目录结构
+
+```text
+LICENSE                                     # Apache-2.0 开源许可证
+NOTICE                                      # 公开包声明文件
+CONTRIBUTING.md                             # 参与贡献说明
+PUBLIC-DISTRIBUTION-MANIFEST.json           # 确定性的公开导出清单与逐文件校验
+dist/
+├── architectural-concept-design-0.5.0.zip         # 可直接安装的 v0.5.0 Skill 归档
+└── architectural-concept-design-0.5.0.zip.sha256  # 归档 SHA-256 校验和
+skills/architectural-concept-design/
+├── SKILL.md                                # 核心自然语言工作流与 8 入口路由
+├── references/                             # 建筑学指导、证据契约、D1 校验与上下文规范
+├── scripts/                                # 只读几何检查、面积复算、双轨 SVG 与打包脚本
+├── assets/                                 # 可打包的本地静态模板与资产
+├── pyproject.toml           # 锁定版本的 Python 运行时元数据（0.5.0）
+└── uv.lock                                 # 锁定的运行时依赖
+```
+
+> **许可与隐私边界**：本公开包中的源码采用 [Apache-2.0](LICENSE) 许可证；该许可不授予对任何被排除的第三方内容、用户项目输入或生成交付物的权利。公开分发严格排除私有项目文件、用户偏好记录、凭据、开发夹具与一切第三方来源媒体。
+
+---
+
+PR0M3N4DE 是一处让建筑推理显形的地方：不是让建筑师退场，而是让每一次落笔、锁定与回返，都能被清楚地看见、被认真地质询、被稳妥地接续下去。
 
 **不只关心建筑最终成为了什么，也关心它如何、为何成为了这样。**
