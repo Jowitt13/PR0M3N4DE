@@ -16,7 +16,7 @@ PR0M3N4DE 不试图替代建筑师的决策，它要保存的，是让决策得�
 
 **最终方案不等于整个设计，演化过程本身就是设计的一部分。**
 
-> **版本与命名说明。** 当前公开包版本为 **`0.5.0`**，仓库内实现的 Skill 标识仍保持为 `architectural-concept-design`（见 [`dist/architectural-concept-design-0.5.0.zip`](dist/architectural-concept-design-0.5.0.zip) 与 [`PUBLIC-DISTRIBUTION-MANIFEST.json`](PUBLIC-DISTRIBUTION-MANIFEST.json)）。`PR0M3N4DE` 是本项目的公开产品身份；本 README 不对既有契约、包标识符或历史发布记录作静默重命名。
+> **版本与命名说明。** 当前公开包版本为 **`0.5.0`**，仓库内实现的 Skill 标识仍保持为 `architectural-concept-design`（见 [`dist/architectural-concept-design-0.5.0.zip`](dist/architectural-concept-design-0.5.0.zip) 与其 `.sha256` 校验和）。`PR0M3N4DE` 是本项目的公开产品身份；本 README 不对既有契约、包标识符或历史发布记录作静默重命名。旧版全仓静态文件哈希清单（`PUBLIC-DISTRIBUTION-MANIFEST.json`）及重复中文副本（`README.zh-CN.md`）已废止，后续版本校验和统一随 GitHub Releases 发布。
 
 ---
 
@@ -193,8 +193,8 @@ uv run --project skills/architectural-concept-design --frozen --no-sync python \
 ```text
 LICENSE                                     # Apache-2.0 开源许可证
 NOTICE                                      # 公开包声明文件
-CONTRIBUTING.md                             # 参与贡献说明
-PUBLIC-DISTRIBUTION-MANIFEST.json           # 确定性的公开导出清单与逐文件校验
+CONTRIBUTING.md                             # 参与贡献与单人维护者合并说明
+.gitattributes                              # 自动统一 UTF-8 / LF 换行
 dist/
 ├── architectural-concept-design-0.5.0.zip         # 可直接安装的 v0.5.0 Skill 归档
 └── architectural-concept-design-0.5.0.zip.sha256  # 归档 SHA-256 校验和

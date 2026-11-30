@@ -16,7 +16,7 @@ PR0M3N4DE does not try to replace the architect's decision. It preserves the pat
 
 **The final option is not the whole design. The evolution is part of the design.**
 
-> **Version & naming note.** The current public package is **`0.5.0`**, and the implemented Skill identifier remains `architectural-concept-design` (see [`dist/architectural-concept-design-0.5.0.zip`](dist/architectural-concept-design-0.5.0.zip) and [`PUBLIC-DISTRIBUTION-MANIFEST.json`](PUBLIC-DISTRIBUTION-MANIFEST.json)). `PR0M3N4DE` is the public product identity; this README makes no silent rename of existing contracts, package identifiers, or historical release records.
+> **Version & naming note.** The current public package is **`0.5.0`**, and the implemented Skill identifier remains `architectural-concept-design` (see [`dist/architectural-concept-design-0.5.0.zip`](dist/architectural-concept-design-0.5.0.zip) and its `.sha256` checksum). `PR0M3N4DE` is the public product identity; this README makes no silent rename of existing contracts, package identifiers, or historical release records. The legacy full-repo static manifest (`PUBLIC-DISTRIBUTION-MANIFEST.json`) and duplicate `README.zh-CN.md` have been retired; release checksums ship per archive on GitHub Releases.
 
 ---
 
@@ -193,8 +193,8 @@ uv run --project skills/architectural-concept-design --frozen --no-sync python \
 ```text
 LICENSE                                     # Apache-2.0 license for the public package
 NOTICE                                      # Public distribution notice
-CONTRIBUTING.md                             # Contribution guidelines
-PUBLIC-DISTRIBUTION-MANIFEST.json           # Deterministic public export manifest & file hashes
+CONTRIBUTING.md                             # Contribution & solo-maintainer merge guidelines
+.gitattributes                              # Automatic UTF-8 / LF line-ending enforcement
 dist/
 ├── architectural-concept-design-0.5.0.zip         # Installable v0.5.0 Skill archive
 └── architectural-concept-design-0.5.0.zip.sha256  # Archive SHA-256 checksum
