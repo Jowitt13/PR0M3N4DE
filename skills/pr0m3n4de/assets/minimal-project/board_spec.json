@@ -1,0 +1,44 @@
+{
+  "title": "老街口袋更新",
+  "subtitle": "保留砖房前场，退让地下禁载区",
+  "variant": "opt_B_sideyard",
+  "paper": "A1_landscape",
+  "theme": "editorial-warm",
+  "source_model_sha256": "d2bef75983c8d85ef221600e618761d51b8403458d443cbc152ec3ded53fe1f4",
+  "source_bundle_sha256": "5c34c6c2af1dece6bd8d4303d5e4177296806d316f75781e7757e5ef1bf5c877",
+  "kpis": [
+    {
+      "label": "基地红线面积",
+      "value": "2,000 ㎡",
+      "bind": "site_redline_m2"
+    },
+    {
+      "label": "新建地上建面",
+      "value": "336.0 / 600 ㎡",
+      "bind": "new_build_gfa_m2"
+    },
+    {
+      "label": "retail 估算净面积",
+      "value": "268.8 ㎡",
+      "bind": "category_estimate:retail"
+    },
+    {
+      "label": "retail 实排净面积",
+      "value": "255.5 ㎡ (+15.5)",
+      "bind": "category_layout:retail"
+    }
+  ],
+  "concept_one_liner": "把新建体量移至东侧，保留从街口望向砖房的视线。",
+  "context_summary": "前场之下有蓄水池，地面应留出安全使用边界。",
+  "strategy_summary": "对比前场北缘与东侧落位。以地下约束、步行联系和净面积复核东侧选择。",
+  "tectonics_summary": "用沿街视点复核新旧檐口与入口之间的关系。",
+  "assets": {
+    "hero_visual": "out/renders/Axon_Overview.png",
+    "site_plan": "out/site-plan.svg",
+    "floor_plan": "out/floor-plan.svg",
+    "section_drawing": "out/section.svg",
+    "context_diagram": "out/site-plan.svg",
+    "concept_diagram": "out/compare.svg",
+    "experience_view": "out/renders/Frontage_EyeLevel.png"
+  }
+}

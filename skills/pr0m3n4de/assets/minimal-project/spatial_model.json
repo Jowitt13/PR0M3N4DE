@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "name": "老街口袋更新 · 最小可运行示例",
+    "id": "MINIMAL-DEMO-01",
+    "mode": "mixed",
+    "user_context": "student_studio",
+    "lod": "L2_layout",
+    "unit": "m",
+    "north_angle_deg": 0.0,
+    "active_variant": "opt_B_sideyard",
+    "targets": {
+      "max_new_build_gfa_m2": 600.0,
+      "target_net_areas_by_category": {
+        "retail": 240.0
+      },
+      "min_building_gap_m": 4.0,
+      "max_frontage_continuity_ratio": 0.65,
+      "min_clear_height_m": 2.8
+    }
+  },
+  "site": {
+    "redline_polygon": [[0, 0], [50, 0], [50, 40], [0, 40]],
+    "cad_origin": [0.0, 0.0],
+    "grids": {
+      "x": { "A": 4.0, "B": 16.0, "C": 28.0 },
+      "y": { "1": 22.0, "2": 34.0 }
+    },
+    "roads": [
+      { "id": "RD-south", "name": "南侧滨水街", "edge": [[0, 0], [50, 0]], "width_m": 8.0, "is_primary_frontage": true }
+    ],
+    "terraces": [
+      { "id": "T-01", "name": "场地台地", "polygon": [[0, 0], [50, 0], [50, 40], [0, 40]], "elevation_m": 0.0, "thickness_m": 0.4 }
+    ]
+  },
+  "underground_zones": [
+    {
+      "id": "UG-cistern",
+      "name": "地下蓄水池禁载区",
+      "level": "B1",
+      "polygon": [[10, 6], [26, 6], [26, 18], [10, 18]],
+      "top_z_m": -0.5,
+      "bottom_z_m": -4.5,
+      "no_overhead_load": true,
+      "evidence_level": "cad_measured"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "EX-oldhall",
+      "name": "保留老砖房",
+      "variant": "base",
+      "status": "retained",
+      "evidence_level": "cad_measured",
+      "source_cad_handle": "1A02F",
+      "protection_setback_m": 4.0,
+      "base_z_m": "terrace_auto",
+      "group_path": "Existing/OldHall",
+      "placement": { "grid": ["A..B", "1..2"] },
+      "floors": [
+        { "level": "F1", "floor_to_floor_m": 4.5, "category": "culture", "estimated_efficiency": 0.85 }
+      ],
+      "roof": { "type": "gable", "ridge_height_m": 2.4 }
+    },
+    {
+      "id": "B-new-A",
+      "name": "方案A · 前场新馆",
+      "variant": "opt_A_forecourt",
+      "status": "proposed",
+      "evidence_level": "designed_proposal",
+      "group_path": "Proposed/OptA",
+      "placement": { "polygon": [[12, 8], [24, 8], [24, 20], [12, 20]] },
+      "floors": [
+        {
+          "level": "F1",
+          "floor_to_floor_m": 4.0,
+          "category": "retail",
+          "estimated_efficiency": 0.80,
+          "subdivision": {
+            "axis": "u",
+            "wall_deduction_ratio": 0.06,
+            "slices": [
+              { "id": "A1-st", "name": "楼梯间", "category": "circulation", "role": "deduction_stair", "width_m": 2.4, "is_public_corridor": true, "is_exit": true },
+              { "id": "A1-shop", "name": "一层展卖厅", "category": "retail", "role": "net_usable", "remaining": true }
+            ]
+          }
+        },
+        {
+          "level": "F2",
+          "floor_to_floor_m": 3.8,
+          "category": "retail",
+          "estimated_efficiency": 0.80,
+          "subdivision": {
+            "axis": "u",
+            "wall_deduction_ratio": 0.06,
+            "slices": [
+              { "id": "A2-st", "name": "楼梯间", "category": "circulation", "role": "deduction_stair", "width_m": 2.4, "is_public_corridor": true },
+              { "id": "A2-shop", "name": "二层文创厅", "category": "retail", "role": "net_usable", "remaining": true }
+            ]
+          }
+        }
+      ],
+      "roof": { "type": "shed", "ridge_height_m": 1.0 }
+    },
+    {
+      "id": "B-new-B",
+      "name": "方案B · 东侧退让新馆",
+      "variant": "opt_B_sideyard",
+      "status": "proposed",
+      "evidence_level": "designed_proposal",
+      "group_path": "Proposed/OptB",
+      "placement": { "polygon": [[32, 8], [46, 8], [46, 20], [32, 20]] },
+      "floors": [
+        {
+          "level": "F1",
+          "floor_to_floor_m": 4.0,
+          "category": "retail",
+          "estimated_efficiency": 0.80,
+          "subdivision": {
+            "axis": "u",
+            "wall_deduction_ratio": 0.06,
+            "slices": [
+              { "id": "B1-st", "name": "楼梯与前室", "category": "circulation", "role": "deduction_stair", "width_m": 2.6, "is_public_corridor": true, "is_exit": true, "vertical_core_id": "CORE-B" },
+              { "id": "B1-shop", "name": "一层商业空间", "category": "retail", "role": "net_usable", "remaining": true }
+            ]
+          }
+        },
+        {
+          "level": "F2",
+          "floor_to_floor_m": 3.8,
+          "category": "retail",
+          "estimated_efficiency": 0.80,
+          "subdivision": {
+            "axis": "u",
+            "wall_deduction_ratio": 0.06,
+            "slices": [
+              { "id": "B2-st", "name": "楼梯与前室", "category": "circulation", "role": "deduction_stair", "width_m": 2.6, "is_public_corridor": true, "vertical_core_id": "CORE-B" },
+              { "id": "B2-shop", "name": "二层商业空间", "category": "retail", "role": "net_usable", "remaining": true }
+            ]
+          }
+        }
+      ],
+      "roof": { "type": "gable", "ridge_height_m": 1.4 }
+    }
+  ],
+  "circulation_paths": [
+    { "id": "PATH-ped-main", "label": "沿街入园主步行道", "kind": "pedestrian", "level": "F1", "points": [[28, 0], [28, 16], [22, 22], [16, 22]], "connects_to": "EX-oldhall" }
+  ],
+  "view_corridors": [
+    { "id": "VIEW-street-hall", "label": "南街望保留老砖房", "from": [30, -2], "eye_z_m": 1.6, "target_id": "EX-oldhall", "target_z_m": 3.5, "priority": "key" }
+  ],
+  "cut_lines": [
+    { "id": "SEC-1-1", "label": "老砖房-地下禁载区-新馆横剖", "start": [2, 14], "end": [48, 14], "view_direction": "left" }
+  ],
+  "locks": {
+    "EX-oldhall": ["footprint", "height"]
+  }
+}
