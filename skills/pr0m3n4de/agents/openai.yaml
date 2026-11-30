@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR0M3N4DE 建筑共创设计"
+  short_description: "人机共生的建筑前期与方案深化工作室：意图澄清、评图拆解、外置空间大脑校验、双口径算账、原生 SU/Blender/CAD 产出与学生展板生成。"
+  default_prompt: "Use $pr0m3n4de to co-design, audit spatial geometry, reconcile areas, and generate native 2D/3D architectural drawings and boards."

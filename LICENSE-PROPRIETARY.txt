@@ -1,0 +1,23 @@
+PR0M3N4DE Proprietary Freeware Binary License
+Copyright (c) 2026 Jowitt13. All Rights Reserved.
+
+1. License Grant
+You are granted a free, limited, non-exclusive, non-transferable, revocable
+license to download, install, and run the compiled PR0M3N4DE binary and
+accompanying Skill templates for your own architectural study, teaching,
+research, or design work.
+
+2. Restrictions
+You may NOT:
+  (a) redistribute, mirror, resell, rent, sublicense, or repackage the compiled
+      binary or distribution archive without prior written permission;
+  (b) reverse engineer, decompile, disassemble, or attempt to extract source
+      code or internal algorithms from the compiled binary, except to the
+      minimum extent expressly required by mandatory applicable law;
+  (c) remove or alter any copyright, trademark, or proprietary notice.
+
+3. Disclaimer
+This software assists early-stage architectural design exploration and drafting.
+It does NOT replace licensed architects or structural engineers and does NOT
+certify statutory code compliance, fire safety, or structural load capacity.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
