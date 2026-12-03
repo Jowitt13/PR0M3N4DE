@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 简体中文
 
-[下载 v1.0.2 Win64](https://github.com/Jowitt13/PR0M3N4DE/releases/tag/v1.0.2)
+[下载 v1.1.0 Win64](https://github.com/Jowitt13/PR0M3N4DE/releases/tag/v1.1.0)
 
 > **把建筑师与学生从繁琐制图里解放出来，让人类握紧空间感知与设计判断，让 AI 承担空地探测、坐标编译、面积对账、2D/3D/CAD 同源落地与学生展板制作。**
 
@@ -28,6 +28,10 @@ npx skills add Jowitt13/PR0M3N4DE
 首次使用时，如果引擎尚未安装，运行 `bin/bootstrap.ps1` 自动拉取对应版本的原生 `pr0m3n4de.exe` 并校验 SHA-256，之后全程本地离线运行。
 
 ---
+
+## 首次委托
+
+> 我的项目在［项目目录］。请先打开 PR0M3N4DE Studio 并给我本机链接。每轮先连接工作台、读取最新手绘和暂停状态。先读任务书和图模，记录影响方案的问题并等我答复。在底图上试排后，只锁我明确采纳的范围。
 
 ## 核心能力
 - **外置空间大脑（强/弱模型通吃）**：纯文本模型（如 DeepSeek）也能通过 `pocket-scan` 探测空地、ASCII 文本眼睛查冲突，彻底消灭拍脑袋算坐标。

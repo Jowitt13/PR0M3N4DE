@@ -1,0 +1,338 @@
+{
+  "project": "林缘公共驿站（合成）",
+  "object": "新建步道接待房及共享修理间",
+  "users": "步行游客、村民、养护人员",
+  "revision": "草案 1",
+  "base": {
+    "image": "survey.png",
+    "source": "合成测图 FS-01；北向上，米制坐标，西南角为原点",
+    "extent_m": [
+      0,
+      0,
+      60,
+      40
+    ],
+    "boundary": [
+      [
+        1,
+        1
+      ],
+      [
+        59,
+        1
+      ],
+      [
+        59,
+        39
+      ],
+      [
+        1,
+        39
+      ]
+    ]
+  },
+  "analysis": {
+    "terrain": {
+      "state": "supported",
+      "source": "测图等高线 A",
+      "observation": "北侧高、南侧平缓",
+      "implication": "主要使用空间沿南侧平地展开",
+      "location": "南侧台地",
+      "verify": "现场核高程"
+    },
+    "surroundings": {
+      "state": "supported",
+      "source": "测图北界",
+      "observation": "北界与林带相邻",
+      "implication": "留出林下活动场",
+      "location": "北侧",
+      "verify": "复核树冠与保育范围"
+    },
+    "climate": {
+      "state": "unknown",
+      "source": "待取得风雨观测",
+      "observation": "冬季主导风向未测",
+      "implication": "门厅朝向仅作比较",
+      "location": "两处门厅",
+      "verify": "向管理方核实冬季风向"
+    },
+    "traffic": {
+      "state": "supported",
+      "source": "测图接口 W、E",
+      "observation": "西侧公交到达，东侧接养护路",
+      "implication": "访客与运维分流",
+      "location": "西入口与东侧服务线",
+      "verify": "与实际上下客点复核"
+    },
+    "culture": {
+      "state": "supported",
+      "source": "合成访谈 1",
+      "observation": "村民每周在林边修理器具",
+      "implication": "靠院子设共享修理间",
+      "location": "林边活动院",
+      "verify": "由活动组织者核对时段"
+    },
+    "activities": {
+      "state": "supported",
+      "source": "合成访谈 2",
+      "observation": "步行访客与维修车同时到达",
+      "implication": "为等待者安排朝院的入口",
+      "location": "接待房及院落",
+      "verify": "现场记录高峰停留人数"
+    }
+  },
+  "options": [
+    {
+      "id": "south",
+      "strategy": "临街单层接待，活动院设于接待房北侧",
+      "features": [
+        {
+          "id": "P",
+          "kind": "building",
+          "name": "接待房",
+          "polygon": [
+            [
+              12,
+              9
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              24,
+              17
+            ],
+            [
+              12,
+              17
+            ]
+          ],
+          "floors": 1,
+          "use": "问询与休息"
+        },
+        {
+          "id": "Q",
+          "kind": "building",
+          "name": "共享修理间",
+          "polygon": [
+            [
+              36,
+              10
+            ],
+            [
+              46,
+              10
+            ],
+            [
+              46,
+              16
+            ],
+            [
+              36,
+              16
+            ]
+          ],
+          "floors": 1,
+          "use": "器具维修"
+        },
+        {
+          "id": "G",
+          "kind": "entrance",
+          "name": "步行入口",
+          "point": [
+            1,
+            12
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "open_space",
+          "name": "公共活动院",
+          "polygon": [
+            [
+              13,
+              19
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              26,
+              29
+            ],
+            [
+              13,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "W",
+          "kind": "public_route",
+          "name": "访客路线",
+          "line": [
+            [
+              1,
+              12
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              13
+            ]
+          ]
+        },
+        {
+          "id": "E",
+          "kind": "service_route",
+          "name": "养护路线",
+          "line": [
+            [
+              59,
+              13
+            ],
+            [
+              50,
+              13
+            ],
+            [
+              46,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north",
+      "strategy": "接待叠层靠林边，东侧院落与修理间邻接",
+      "features": [
+        {
+          "id": "P",
+          "kind": "building",
+          "name": "接待房",
+          "polygon": [
+            [
+              14,
+              22
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              26,
+              29
+            ],
+            [
+              14,
+              29
+            ]
+          ],
+          "floors": 2,
+          "use": "问询与休息"
+        },
+        {
+          "id": "Q",
+          "kind": "building",
+          "name": "共享修理间",
+          "polygon": [
+            [
+              36,
+              10
+            ],
+            [
+              46,
+              10
+            ],
+            [
+              46,
+              16
+            ],
+            [
+              36,
+              16
+            ]
+          ],
+          "floors": 1,
+          "use": "器具维修"
+        },
+        {
+          "id": "G",
+          "kind": "entrance",
+          "name": "步行入口",
+          "point": [
+            1,
+            29
+          ]
+        },
+        {
+          "id": "Y",
+          "kind": "open_space",
+          "name": "公共活动院",
+          "polygon": [
+            [
+              27,
+              20
+            ],
+            [
+              37,
+              20
+            ],
+            [
+              37,
+              30
+            ],
+            [
+              27,
+              30
+            ]
+          ]
+        },
+        {
+          "id": "W",
+          "kind": "public_route",
+          "name": "访客路线",
+          "line": [
+            [
+              1,
+              29
+            ],
+            [
+              10,
+              29
+            ],
+            [
+              14,
+              26
+            ]
+          ]
+        },
+        {
+          "id": "E",
+          "kind": "service_route",
+          "name": "养护路线",
+          "line": [
+            [
+              59,
+              13
+            ],
+            [
+              50,
+              13
+            ],
+            [
+              46,
+              13
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

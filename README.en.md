@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-PR0M3N4DE supports early architectural design with site-fit checks, area reconciliation, and drawings derived from a shared spatial model. The **v1.0.2** Windows x64 distribution includes the compiled engine and the Agent Skill. It requires no separate Python installation or activation key. [Download v1.0.2](https://github.com/Jowitt13/PR0M3N4DE/releases/tag/v1.0.2)
+PR0M3N4DE supports early architectural design with site-fit checks, area reconciliation, and drawings derived from a shared spatial model. The **v1.1.0** Windows x64 distribution includes the compiled engine and the Agent Skill. It requires no separate Python installation or activation key. [Download v1.1.0](https://github.com/Jowitt13/PR0M3N4DE/releases/tag/v1.1.0)
 
 ## Install on Windows
 
@@ -21,6 +21,10 @@ npx skills add Jowitt13/PR0M3N4DE
 ```
 
 On first use, run `bin/bootstrap.ps1` from the installed Skill if `bin/pr0m3n4de.exe` is absent. [Skill instructions](skills/pr0m3n4de/SKILL.md)
+
+## Start a design project
+
+> My project is in [project folder]. Open PR0M3N4DE Studio and share its local link. At each turn, reconnect and read my latest sketches and pause state. Read the brief and models, ask about a decision that changes the design, and wait for my answer. Compare layouts on the base plan and lock only what I explicitly adopt.
 
 ## Try the sample project
 
